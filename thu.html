@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chúc Mừng</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Hiệu ứng nền mã nhị phân động */
+  #matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: -1;
+  }
+
+  /* Chữ chính */
+  .text-container {
+    position: relative;
+    font-size: 3em;
+    color: #99FFFF; /* Màu chữ */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .word {
+    opacity: 0;
+    margin: 0 5px;
+    display: inline-block;
+    animation: fadeInUp 1s forwards;
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Nút Bất Ngờ */
+  #surpriseBtn {
+    display: none;
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    background-color: #99FFFF;
+    color: #0000FF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  #surpriseBtn:hover {
+    background-color: #99FFFF;
+  }
+</style>
+</head>
+<body>
+
+<!-- Nền mã nhị phân động -->
+<canvas id="matrix"></canvas>
+
+<!-- Chữ chính -->
+<div class="text-container" id="textContainer"></div>
+<!-- Nút bấm -->
+<button id="surpriseBtn">Bất Ngờ</button>
+
+<script>
+  // Hiệu ứng nền mã nhị phân động
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+canvas.width = width;
+canvas.height = height;
+
+const letters = '01';
+const fontSize = 14;
+const columns = Math.floor(width / fontSize);
+const drops = Array(columns).fill(0);
+
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#99FFFF';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+
+  requestAnimationFrame(drawMatrix);
+}
+
+// Resize window
+window.addEventListener('resize', () => {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+});
+
+drawMatrix();
+
+// Hiển thị chữ từng chữ
+const words = ["anh", "có", "điều", "bất", "ngờ", "dành", "cho", "em"];
+const container = document.getElementById('textContainer');
+const button = document.getElementById('surpriseBtn');
+
+let delay = 0;
+
+words.forEach((word, index) => {
+  const span = document.createElement('span');
+  span.textContent = word;
+  span.className = 'word';
+  span.style.animationDelay = `${delay}s`;
+  container.appendChild(span);
+  delay += 0.3;
+});
+
+// Sau khi tất cả chữ hiện xong, hiển thị nút
+const totalDuration = delay + 1;
+setTimeout(() => {
+  document.getElementById('surpriseBtn').style.display = 'block';
+}, totalDuration * 1000);
+
+// Chuyển hướng khi nhấn nút
+button.addEventListener('click', () => {
+  window.location.href = 'https://phuccodelo2.github.io/phucmeIT.github.io/';
+});
+</script>
+
+</body>
+</html>
